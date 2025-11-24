@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  rust-api:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+      - cargo-cache:/usr/local/cargo/registry
+    environment:
+      - RUST_LOG=info
+
+volumes:
+  cargo-cache:
